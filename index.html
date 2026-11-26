@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-900">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Esquinita - PWA & Cloud Hub</title>
+  <link rel="manifest" href="pwa/manifest.json">
+  <meta name="theme-color" content="#4f46e5">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/Style.css">
+</head>
+<body class="h-full text-slate-100 flex flex-col font-sans pb-16 md:pb-0">
+
+  <!-- Header -->
+  <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="bg-indigo-600 p-2 rounded-xl text-white shadow-md">
+          <i data-lucide="store" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold leading-tight">La Esquinita</h1>
+          <p class="text-xs text-indigo-400 flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Control & Cloud Hub
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button id="pwaInstallBtn" class="hidden sm:flex items-center space-x-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs px-3 py-1.5 rounded-lg font-medium transition shadow">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Instalar App</span>
+        </button>
+        <button id="cloudShellToggleBtn" class="flex items-center space-x-2 bg-slate-700 hover:bg-slate-600 text-xs px-3 py-1.5 rounded-lg border border-slate-600 transition">
+          <i data-lucide="terminal" class="w-4 h-4 text-emerald-400"></i>
+          <span class="hidden md:inline">Cloud Shell</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner PWA Móvil -->
+  <div id="pwaBanner" class="hidden bg-indigo-600 text-white px-4 py-2 text-xs flex items-center justify-between shadow-md">
+    <div class="flex items-center space-x-2">
+      <i data-lucide="smartphone" class="w-4 h-4"></i>
+      <span>Instala <b>La Esquinita</b> en tu celular para usarla offline.</span>
+    </div>
+    <div class="flex items-center space-x-2">
+      <button id="pwaBannerInstall" class="bg-white text-indigo-600 font-bold px-2 py-1 rounded text-xs">Instalar</button>
+      <button id="pwaBannerClose" class="text-indigo-200 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+  </div>
+
+  <div class="flex-1 flex overflow-hidden">
+    <!-- Sidebar Desktop -->
+    <aside class="hidden md:flex flex-col w-64 bg-slate-800/80 border-r border-slate-700 p-4 space-y-2">
+      <nav class="space-y-1">
+        <button data-tab="dashboard" class="nav-tab w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition bg-indigo-600 text-white">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          <span>Resumen General</span>
+        </button>
+        <button data-tab="pos" class="nav-tab w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-300 hover:bg-slate-700">
+          <i data-lucide="shopping-cart" class="w-5 h-5 text-emerald-400"></i>
+          <span>Caja Rápida (POS)</span>
+        </button>
+        <button data-tab="inventory" class="nav-tab w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-300 hover:bg-slate-700">
+          <i data-lucide="package" class="w-5 h-5 text-blue-400"></i>
+          <span>Inventario</span>
+        </button>
+        <button data-tab="fiados" class="nav-tab w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-300 hover:bg-slate-700">
+          <i data-lucide="book-open" class="w-5 h-5 text-amber-400"></i>
+          <span>Cuaderno Fiados</span>
+        </button>
+        <button data-tab="suppliers" class="nav-tab w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-300 hover:bg-slate-700">
+          <i data-lucide="truck" class="w-5 h-5 text-purple-400"></i>
+          <span>Proveedores</span>
+        </button>
+        <button data-tab="iaas" class="nav-tab w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-300 hover:bg-slate-700">
+          <i data-lucide="server" class="w-5 h-5 text-cyan-400"></i>
+          <span>Panel Cloud IaaS</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
+      <!-- Secciones dinámicas -->
+      <section id="tab-dashboard" class="tab-content space-y-6"></section>
+      <section id="tab-pos" class="tab-content hidden space-y-6"></section>
+      <section id="tab-inventory" class="tab-content hidden space-y-6"></section>
+      <section id="tab-fiados" class="tab-content hidden space-y-6"></section>
+      <section id="tab-suppliers" class="tab-content hidden space-y-6"></section>
+      <section id="tab-iaas" class="tab-content hidden space-y-6"></section>
+    </main>
+  </div>
+
+  <!-- Bottom Nav (Móvil) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-800 border-t border-slate-700 flex justify-around p-2 z-30">
+    <button data-tab="dashboard" class="nav-tab flex flex-col items-center text-xs text-indigo-400 font-semibold">
+      <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+      <span>Inicio</span>
+    </button>
+    <button data-tab="pos" class="nav-tab flex flex-col items-center text-xs text-slate-400">
+      <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+      <span>Caja</span>
+    </button>
+    <button data-tab="inventory" class="nav-tab flex flex-col items-center text-xs text-slate-400">
+      <i data-lucide="package" class="w-5 h-5"></i>
+      <span>Stock</span>
+    </button>
+    <button data-tab="fiados" class="nav-tab flex flex-col items-center text-xs text-slate-400">
+      <i data-lucide="book-open" class="w-5 h-5"></i>
+      <span>Fiados</span>
+    </button>
+    <button data-tab="iaas" class="nav-tab flex flex-col items-center text-xs text-slate-400">
+      <i data-lucide="server" class="w-5 h-5"></i>
+      <span>Cloud</span>
+    </button>
+  </nav>
+
+  <!-- Modales y FAB -->
+  <div id="modalContainer"></div>
+
+  <!-- Scripts en orden de dependencia -->
+  <script src="js/config.js"></script>
+  <script src="js/db/local-db.js"></script>
+  <script src="js/db/api.js"></script>
+  <script src="js/db/sync.js"></script>
+  <script src="js/modules/store.js"></script>
+  <script src="js/modules/navigation.js"></script>
+  <script src="js/modules/dashboard.js"></script>
+  <script src="js/modules/pos.js"></script>
+  <script src="js/modules/inventory.js"></script>
+  <script src="js/modules/fiados.js"></script>
+  <script src="js/modules/suplires.js"></script>
+  <script src="js/pwa.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
